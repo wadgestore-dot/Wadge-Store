@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Wadge Store</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="carrito.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="img/Logo.png">
+    <base href="/Wadge-Store/">
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="nav-izquierda">
+                <div class="logo">
+        <h1>Wadge Store</h1>
+        <img src="img/Logo.png" alt="Logo" class="logo-img">
+    </div>
+        </div>
+        <div class="nav-derecha">
+            <a href="index.html"><i class="fas fa-arrow-left"></i> Regresar</a>
+        </div>
+    </nav>
+</header>
+
+<div class="carrito-pagina">
+
+    <div class="carrito-izquierda">
+        <div class="carrito-header">
+            <h2><i class="fas fa-shopping-cart"></i> Tu carrito</h2>
+            <button class="btn-vaciar" onclick="vaciarCarrito()">
+                <i class="fas fa-trash"></i> Vaciar carrito
+            </button>
+        </div>
+        <div id="productos-carrito"></div>
+    </div>
+
+    <div class="carrito-derecha">
+        <h2><i class="fas fa-file-invoice-dollar"></i> Resumen</h2>
+        <div class="resumen-linea">
+            <span>Subtotal</span>
+            <span id="subtotal">$0.00</span>
+        </div>
+        <div class="resumen-linea">
+            <span>IVA (13%)</span>
+            <span id="iva">$0.00</span>
+        </div>
+        <div class="resumen-linea">
+            <span>Envío</span>
+            <span>Gratis</span>
+        </div>
+        <hr class="resumen-hr">
+        <div class="resumen-total">
+            <span>Total</span>
+            <span id="total" class="total-precio">$0.00</span>
+        </div>
+        <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar compra</button>
+    </div>
+
+</div>
+
+<script src="carrito.js"></script>
+</body>
+</html>

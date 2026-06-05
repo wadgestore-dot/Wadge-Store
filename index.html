@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wadge Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="img/Logo.png">
+    <base href="/Wadge-Store/">
+</head>
+<body>
+
+    <header>
+        <nav>
+        <div class="nav-izquierda">
+            <div class="logo">
+                <h1>Wadge Store</h1>
+                <img src="img/Logo.png" alt="Logo" class="logo-img">
+            </div>
+        </div>
+
+        <div class="nav-centro">
+            <input type="text" id="busqueda" placeholder="Buscar..." oninput="buscarProducto()">
+            <button class="especial" onclick="buscarProducto()">Buscar</button>
+        </div>
+
+        <div class="nav-derecha">
+            <a href="#"><i class="fas fa-house"></i> Inicio</a>
+            <div class="dropdown" id="dropdown-servicios">
+    <a href="#" class="dropdown-toggle" onclick="toggleServicios(event)">
+        <i class="fas fa-wrench"></i> Servicios
+        <i class="fas fa-chevron-down flecha-servicios"></i>
+    </a>
+    <div class="dropdown-menu">
+    <a href="#"><i class="fas fa-headset"></i> Soporte técnico</a>
+    <a href="#"><i class="fas fa-truck"></i> Información de envíos</a>
+    <a href="#"><i class="fas fa-credit-card"></i> Métodos de pago</a>
+</div>
+</div>
+            <a href="#" onclick="abrirLogin()"><i class="fas fa-user"></i> Iniciar Sesión</a>
+            <p class="carrito">
+                <a href="carrito.html">
+                <i class="fas fa-shopping-cart"></i> <span id="contador">0</span>
+                </a>
+            </p>
+        </div>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="hero-texto">
+            <h2 class="hero-titulo">Potencia tu <br> Setup gamer</h2>
+            <p class="hero-subtitulo">Encuentra periféricos gamer profesionales, RGB y <br> accesorios de alto rendimiento.</p>
+            <button class="hero-btn">Comprar ahora</button>
+        </div>
+        <div class="hero-imagen">
+            <img id="hero-slide" src="img/setupgamer.jpg" alt="Setup Gamer">
+        </div>
+    </div>
+
+    <div class="barra-categorias">
+        <h3>Categorías</h3>
+        <a href="#" class="activo" data-filtro="todos"><i class="fas fa-house"></i> Todos</a>
+        <a href="#" data-filtro="teclados"><i class="fas fa-keyboard"></i> Teclados</a>
+        <a href="#" data-filtro="mouses"><i class="fas fa-computer-mouse"></i> Mouses</a>
+        <a href="#" data-filtro="audifonos"><i class="fas fa-headphones"></i> Audífonos</a>
+        <a href="#" data-filtro="monitores"><i class="fas fa-desktop"></i> Monitores</a>
+        <a href="#" data-filtro="novedades"><i class="fas fa-star"></i> Novedades</a>
+        <a href="#" data-filtro="ofertas"><i class="fas fa-fire"></i> Ofertas</a>
+        <div class="barra-oferta">
+            <h4>Oferta gamer</h4>
+            <p>Hasta 67% de descuento en productos RGB.</p>
+        </div>
+    </div>
+
+    <h2 class="titulo-seccion">Productos destacados</h2>
+
+    <div class="contenedor">
+
+        <div class="producto" data-categoria="teclados" style="position: relative;" onclick="abrirModal(
+            'Teclado Gamer RGB',
+            '$79.95',
+            'Teclado mecanico usb ucal magnetic k673rgb-m negro.',
+            'img/pngwing.com.png'
+        )">
+            <div class="producto-imagen">
+                <img src="img/pngwing.com.png" alt="Teclado Gamer">
+            </div>
+            <div class="producto-info">
+                <p class="producto-marca">GAMING</p>
+                <h2>Teclado Gamer RGB</h2>
+                <p>$75.95</p>
+                <button onclick="event.stopPropagation(); abrirModal(
+                    'Teclado Gamer RGB',
+                    '$79.95',
+                    'Teclado mecanico usb ucal magnetic k673rgb-m negro.',
+                    'img/pngwing.com.png'
+                )">Ver Producto</button>
+            </div>
+        </div>
+
+        <div class="producto" data-categoria="audifonos" style="position: relative;" onclick="abrirModal(
+            'Audífonos Gamer RGB',
+            '$45',
+            'Audífonos con sonido envolvente y micrófono.',
+            'img/Audifonosgamer.png'
+        )">
+            <div class="producto-imagen">
+                <img src="img/Audifonosgamer.png" alt="Audífonos Gamer">
+            </div>
+            <div class="producto-info">
+                <p class="producto-marca">GAMING</p>
+                <h2>Audífonos Gamer RGB</h2>
+                <p>$45</p>
+                <button onclick="event.stopPropagation(); abrirModal(
+                    'Audífonos Gamer RGB',
+                    '$45',
+                    'Audífonos con sonido envolvente y micrófono.',
+                    'img/Audifonosgamer.png'
+                )">Ver Producto</button>
+            </div>
+        </div>
+
+        <div class="producto" data-categoria="mouses" style="position: relative;" onclick="abrirModal(
+            'Mouse Gamer RGB',
+            '$35',
+            'Mouse gamer RGB de alta precisión.',
+            'img/mousegamer.png'
+        )">
+            <div class="producto-imagen">
+                <img src="img/mousegamer.png" alt="Mouse Gamer">
+            </div>
+            <div class="producto-info">
+                <p class="producto-marca">GAMING</p>
+                <h2>Mouse Gamer RGB</h2>
+                <p>$35</p>
+                <button onclick="event.stopPropagation(); abrirModal(
+                    'Mouse Gamer RGB',
+                    '$35',
+                    'Mouse gamer RGB de alta precisión.',
+                    'img/mousegamer.png'
+                )">Ver Producto</button>
+            </div>
+        </div>
+
+        <div class="producto" data-categoria="monitores" style="position: relative;" onclick="abrirModal(
+            'Monitor Gamer',
+            '$180',
+            'Monitor gamer de alta resolución.',
+            'img/monitorgamer.png'
+        )">
+            <div class="producto-imagen">
+                <img src="img/monitorgamer.png" alt="Monitor Gamer">
+            </div>
+            <div class="producto-info">
+                <p class="producto-marca">GAMING</p>
+                <h2>Monitor Gamer</h2>
+                <p>$180</p>
+                <button onclick="event.stopPropagation(); abrirModal(
+                    'Monitor Gamer',
+                    '$180',
+                    'Monitor gamer de alta resolución.',
+                    'img/monitorgamer.png'
+                )">Ver Producto</button>
+            </div>
+        </div>
+
+        <div class="producto" data-categoria="mouses" style="position: relative;" onclick="abrirModal(
+            'Mouse Gamer Pro',
+            '$60',
+            'Mouse Gamer versión PRO, máxima precisión.',
+            'img/mousegamerpro.png'
+        )">
+            <div class="producto-imagen">
+                <img src="img/mousegamerpro.png" alt="Mouse Gamer Pro">
+            </div>
+            <div class="producto-info">
+                <p class="producto-marca">GAMING</p>
+                <h2>Mouse Gamer Pro</h2>
+                <p>$60</p>
+                <button onclick="event.stopPropagation(); abrirModal(
+                    'Mouse Gamer Pro',
+                    '$60',
+                    'Mouse Gamer versión PRO, máxima precisión.',
+                    'img/mousegamerpro.png'
+                )">Ver Producto</button>
+            </div>
+        </div>
+
+        <div class="producto" data-categoria="ofertas" style="position: relative;" onclick="abrirModal(
+            'Combo Teclado y Mouse RGB',
+            '$67',
+            'Combo gamer con teclado mecánico y mouse RGB de alta precisión. Ahorra comprando juntos.',
+            'img/combotecladomouse.png'
+        )">
+            <div class="producto-imagen">
+                <img src="img/combotecladomouse.png" alt="Combo Teclado y Mouse RGB">
+            </div>
+            <div class="producto-info">
+                <p class="producto-marca">GAMING</p>
+                <h2>Combo Teclado y Mouse RGB</h2>
+                <p>$67</p>
+                <button onclick="event.stopPropagation(); abrirModal(
+                    'Combo Teclado y Mouse RGB',
+                    '$67',
+                    'Combo gamer con teclado mecánico y mouse RGB de alta precisión. Ahorra comprando juntos.',
+                    'img/combotecladomouse.png'
+                )">Ver Producto</button>
+            </div>
+        </div>
+
+        <div class="producto" data-categoria="teclados" style="position: relative;" onclick="abrirModal(
+    'Teclado Inalámbrico RGB',
+    '$95',
+    'Teclado inalámbrico mecánico con conexión Bluetooth y batería de larga duración.',
+    'img/tecladoinalambrico.png'
+)">
+    <div class="producto-imagen">
+        <img src="img/tecladoinalambrico.png" alt="Teclado Inalámbrico RGB">
+    </div>
+    <div class="producto-info">
+        <p class="producto-marca">GAMING</p>
+        <h2>Teclado Inalámbrico RGB</h2>
+        <p>$95</p>
+        <button onclick="event.stopPropagation(); abrirModal(
+            'Teclado Inalámbrico RGB',
+            '$95',
+            'Teclado inalámbrico mecánico con conexión Bluetooth y batería de larga duración.',
+            'img/tecladoinalambrico.png'
+        )">Ver Producto</button>
+    </div>
+</div>
+
+<div class="producto" data-categoria="audifonos" style="position: relative;" onclick="abrirModal(
+    'Audífonos Inalámbricos Pro',
+    '$70',
+    'Audífonos inalámbricos con cancelación de ruido y autonomía de 30 horas.',
+    'img/audifonosinalambricos.png'
+)">
+    <div class="producto-imagen">
+        <img src="img/audifonosinalambricos.png" alt="Audífonos Inalámbricos Pro">
+    </div>
+    <div class="producto-info">
+        <p class="producto-marca">GAMING</p>
+        <h2>Audífonos Inalámbricos Pro</h2>
+        <p>$70</p>
+        <button onclick="event.stopPropagation(); abrirModal(
+            'Audífonos Inalámbricos Pro',
+            '$70',
+            'Audífonos inalámbricos con cancelación de ruido y autonomía de 30 horas.',
+            'img/audifonosinalambricos.png'
+        )">Ver Producto</button>
+    </div>
+</div>
+
+<div class="producto" data-categoria="novedades" style="position: relative;" onclick="abrirModal(
+    'Mousepad XXL RGB',
+    '$40',
+    'Mousepad extra grande con iluminación RGB en los bordes y superficie antideslizante.',
+    'img/mousepadxxl.png'
+)">
+    <div class="producto-imagen">
+        <img src="img/mousepadxxl.png" alt="Mousepad XXL RGB">
+    </div>
+    <div class="producto-info">
+        <p class="producto-marca">GAMING</p>
+        <h2>Mousepad XXL RGB</h2>
+        <p>$40</p>
+        <button onclick="event.stopPropagation(); abrirModal(
+            'Mousepad XXL RGB',
+            '$40',
+            'Mousepad extra grande con iluminación RGB en los bordes y superficie antideslizante.',
+            'img/mousepadxxl.png'
+        )">Ver Producto</button>
+    </div>
+</div>
+
+<div class="producto" data-categoria="ofertas" style="position: relative;" onclick="abrirModal(
+    'Silla Gamer Pro',
+    '$220',
+    'Silla gamer ergonómica con soporte lumbar, reposabrazos ajustables y reclinable hasta 180°.',
+    'img/sillagamer.png'
+)">
+    <div class="producto-imagen">
+        <img src="img/sillagamer.png" alt="Silla Gamer Pro">
+    </div>
+    <div class="producto-info">
+        <p class="producto-marca">GAMING</p>
+        <h2>Silla Gamer Pro</h2>
+        <p>$220</p>
+        <button onclick="event.stopPropagation(); abrirModal(
+            'Silla Gamer Pro',
+            '$220',
+            'Silla gamer ergonómica con soporte lumbar, reposabrazos ajustables y reclinable hasta 180°.',
+            'img/sillagamer.png'
+        )">Ver Producto</button>
+    </div>
+</div>
+
+<div class="producto" data-categoria="monitores" style="position: relative;" onclick="abrirModal(
+    'Monitor Curvo 144Hz',
+    '$260',
+    'Monitor curvo de 27 pulgadas, 144Hz y resolución Full HD para una experiencia inmersiva.',
+    'img/monitorcurvo.png'
+)">
+    <div class="producto-imagen">
+        <img src="img/monitorcurvo.png" alt="Monitor Curvo 144Hz">
+    </div>
+    <div class="producto-info">
+        <p class="producto-marca">GAMING</p>
+        <h2>Monitor Curvo 144Hz</h2>
+        <p>$260</p>
+        <button onclick="event.stopPropagation(); abrirModal(
+            'Monitor Curvo 144Hz',
+            '$260',
+            'Monitor curvo de 27 pulgadas, 144Hz y resolución Full HD para una experiencia inmersiva.',
+            'img/monitorcurvo.png'
+        )">Ver Producto</button>
+    </div>
+</div>
+
+<div class="producto" data-categoria="novedades" style="position: relative;" onclick="abrirModal(
+    'Webcam Full HD',
+    '$55',
+    'Webcam 1080p con micrófono integrado, enfoque automático y compatible con todos los sistemas.',
+    'img/webcam.png'
+)">
+    <div class="producto-imagen">
+        <img src="img/webcam.png" alt="Webcam Full HD">
+    </div>
+    <div class="producto-info">
+        <p class="producto-marca">GAMING</p>
+        <h2>Webcam Full HD</h2>
+        <p>$55</p>
+        <button onclick="event.stopPropagation(); abrirModal(
+            'Webcam Full HD',
+            '$55',
+            'Webcam 1080p con micrófono integrado, enfoque automático y compatible con todos los sistemas.',
+            'img/webcam.png'
+        )">Ver Producto</button>
+    </div>
+</div>
+
+    </div>
+
+    <!-- VENTANA MODAL PRODUCTO -->
+    <div id="modal" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarModal()">&times;</span>
+
+            <div class="modal-izquierda">
+                <div class="modal-img-principal">
+                    <img id="modal-img" src="" alt="">
+                </div>
+            </div>
+
+            <div class="modal-derecha">
+                <h2 id="modal-titulo"></h2>
+                <div class="modal-estrellas">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span>0 Rating</span>
+                </div>
+                <p id="modal-precio" class="modal-precio"></p>
+                <p id="modal-descripcion" class="modal-descripcion"></p>
+                <div class="modal-cantidad">
+                    <button onclick="cambiarCantidad(-1)">−</button>
+                    <span id="modal-cantidad">1</span>
+                    <button onclick="cambiarCantidad(1)">+</button>
+                </div>
+                <div class="modal-botones">
+                    <button id="boton-carrito-modal">
+                        <i class="fas fa-shopping-cart"></i> Agregar al carrito
+                    </button>
+                    <button class="btn-comprar-ahora">Comprar ahora</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL LOGIN -->
+    <div id="modal-login" class="modal">
+        <div class="modal-login-contenido">
+            <span class="cerrar" onclick="cerrarLogin()">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <p>Bienvenido a Wadge Store, la mejor tienda de perifericos para gamers</p>
+            <button class="btn-google" onclick="loginGoogle()">
+                <svg width="18" height="18" viewBox="0 0 48 48">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                    <path fill="none" d="M0 0h48v48H0z"/>
+                </svg>
+                Continuar con Google
+            </button>
+
+            <div class="separador"><span>o</span></div>
+
+            <input type="text" id="loginUsuario" placeholder="Usuario">
+            <input type="password" id="loginPassword" placeholder="Contraseña">
+            <button class="btn-entrar" onclick="iniciarSesion()">Entrar</button>
+            <p>¿No tienes cuenta? <span class="link" onclick="mostrarRegistro()">Regístrate aquí</span></p>
+        </div>
+
+        <div id="vistaRegistro" style="display:none">
+            <h2>Crear Cuenta</h2>
+            <p>Únete a Wadge Store</p>
+            <input type="text" id="regUsuario" placeholder="Usuario">
+            <input type="password" id="regPassword" placeholder="Contraseña">
+            <button class="btn-entrar" onclick="registrarse()">Crear cuenta</button>
+            <p>¿Ya tienes cuenta? <span class="link" onclick="mostrarLogin()">Inicia sesión</span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+<!-- FOOTER -->
+<!-- FOOTER PRINCIPAL -->
+    <footer class="footer-principal">
+        <div class="footer-columna footer-logo-col">
+            <div class="logo">
+                <h1>Wadge Store</h1>
+                <img src="img/Logo.png" alt="Logo" class="logo-img">
+            </div>
+            <p class="footer-desc">Tu tienda de periféricos gamer de confianza.</p>
+            <div class="footer-contacto">
+                <p><i class="fas fa-location-dot"></i> San Salvador, El Salvador</p>
+                <p><i class="fas fa-phone"></i> +503 6767 6767</p>
+                <p><i class="fas fa-envelope"></i> contacto@wadgestore.com</p>
+            </div>
+        </div>
+
+        <div class="footer-columna">
+            <h4>Avisos y Políticas</h4>
+            <a href="#">Condiciones y Ofertas</a>
+            <a href="#">Aviso de Marca</a>
+            <a href="#">Privacidad</a>
+            <a href="#">Términos y Condiciones</a>
+            <a href="#">Delivery info</a>
+        </div>
+    </footer>
+
+    <!-- BENEFICIOS -->
+    <div class="footer-beneficios">
+        <div class="beneficio">
+            <i class="fas fa-truck"></i>
+            <div>
+                <strong>ENVÍOS RÁPIDOS</strong>
+                <p>A todo el país</p>
+            </div>
+        </div>
+        <div class="beneficio-separador"></div>
+        <div class="beneficio">
+            <i class="fas fa-box-open"></i>
+            <div>
+                <strong>PRODUCTOS NUEVOS</strong>
+                <p>Cada semana</p>
+            </div>
+        </div>
+        <div class="beneficio-separador"></div>
+        <div class="beneficio">
+            <i class="fas fa-lock"></i>
+            <div>
+                <strong>COMPRAS SEGURAS</strong>
+                <p>100% garantizado</p>
+            </div>
+        </div>
+        <div class="beneficio-separador"></div>
+        <div class="beneficio">
+            <i class="fas fa-headset"></i>
+            <div>
+                <strong>SOPORTE TÉCNICO</strong>
+                <p>+503 6767 6767</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="footer-copy">
+        <p>© 2026 Wadge Store. Todos los derechos reservados.</p>
+    </div>
+
+</body>
+</html>
